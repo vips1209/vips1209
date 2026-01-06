@@ -3,11 +3,18 @@ import React from 'react';
 
 interface SidebarProps {
   onAddSchedule: () => void;
-  activeView: 'calendar' | 'list';
-  setView: (view: 'calendar' | 'list') => void;
+  activeView: 'calendar' | 'vehicles' | 'stats';
+  setView: (view: 'calendar' | 'vehicles' | 'stats') => void;
 }
 
 const Sidebar: React.FC<SidebarProps> = ({ onAddSchedule, activeView, setView }) => {
+  const getButtonClass = (viewName: string) => {
+    const isActive = activeView === viewName;
+    return `w-full flex items-center space-x-3 px-4 py-3 rounded-xl transition ${
+      isActive ? 'bg-slate-800 text-indigo-400' : 'hover:bg-slate-800 text-slate-400'
+    }`;
+  };
+
   return (
     <div className="hidden md:flex flex-col w-64 bg-slate-900 text-white p-6">
       <div className="flex items-center space-x-3 mb-10">
@@ -28,23 +35,23 @@ const Sidebar: React.FC<SidebarProps> = ({ onAddSchedule, activeView, setView })
       <nav className="flex-1 space-y-2">
         <button
           onClick={() => setView('calendar')}
-          className={`w-full flex items-center space-x-3 px-4 py-3 rounded-xl transition ${
-            activeView === 'calendar' ? 'bg-slate-800 text-indigo-400' : 'hover:bg-slate-800 text-slate-400'
-          }`}
+          className={getButtonClass('calendar')}
         >
-          <i className="fas fa-calendar-alt"></i>
+          <i className="fas fa-calendar-alt w-5 text-center"></i>
           <span>行程月曆</span>
         </button>
         <button
-          className="w-full flex items-center space-x-3 px-4 py-3 rounded-xl transition hover:bg-slate-800 text-slate-400"
+          onClick={() => setView('vehicles')}
+          className={getButtonClass('vehicles')}
         >
-          <i className="fas fa-truck"></i>
+          <i className="fas fa-truck w-5 text-center"></i>
           <span>車輛管理</span>
         </button>
         <button
-          className="w-full flex items-center space-x-3 px-4 py-3 rounded-xl transition hover:bg-slate-800 text-slate-400"
+          onClick={() => setView('stats')}
+          className={getButtonClass('stats')}
         >
-          <i className="fas fa-chart-pie"></i>
+          <i className="fas fa-chart-pie w-5 text-center"></i>
           <span>統計報表</span>
         </button>
       </nav>
